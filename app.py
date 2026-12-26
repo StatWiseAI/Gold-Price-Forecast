@@ -129,9 +129,9 @@ with t4:
            f"Yearly returns last 10 years: " + ", ".join(f"{y:%Y}: {v:+.1f}%" for y, v in yr10.items())
            + f". Model 90-day path: {chg:+.1f}% with 95% band ${fc['lower'].iloc[-1]:,.0f}–${fc['upper'].iloc[-1]:,.0f}.")
     fb = ("<b>Built-in summary:</b><br>"
-          + " · ".join(f"latest ${df['close'].iloc[-1]:,.0f}", f"1y return {yr_ret:+.1f}%",
-                       f"annualised 30d vol {vol30:.1f}%",
-                       f"best recent year: {yr10.idxmax():%Y} at {yr10.max():+.1f}%"))
+          + " · ".join((f"latest ${df['close'].iloc[-1]:,.0f}", f"1y return {yr_ret:+.1f}%",
+                        f"annualised 30d vol {vol30:.1f}%",
+                        f"best recent year: {yr10.idxmax():%Y} at {yr10.max():+.1f}%")))
     ai.ai_tab(ctx, fb, "gold")
 
 with t5:
